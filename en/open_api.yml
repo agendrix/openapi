@@ -103,6 +103,8 @@ info:
     # Rate Limiting
     The API's rate limiting is currently set to 360 requests per minute. As long as the rate limiting is respected and the request is valid as well as its access token, it is processed by API.
 
+    The OAuth 2.0 endpoints (app.agendrix.com/oauth) have their own limit of 360 requests per minute for each IP address, and the authorization page (/oauth/authorize) a limit of 30.
+
     # Bulk Actions
     ## Bulk size limit
     The bulk size limit is currently set to a 1000 per request. Just as the rate limiting, as long as the size limit is respected, and the request and its access token are valid, it is processed by the API.
@@ -162,7 +164,7 @@ info:
 
     ## Path Param Error - Code 400
     It can only happen for endpoints that require uncommon parameters in their path - i.e. the availability list of a member shown by date: `/members/{id}/availability_lists/{date}`.
-  version: 1.14.8
+  version: 1.14.9
 servers:
 - url: https://api.agendrix.com/v1
 security:
