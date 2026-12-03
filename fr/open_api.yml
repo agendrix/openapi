@@ -162,7 +162,7 @@ info:
 
     ## Erreur de paramètre de route - Code 400
     Ceci peut uniquement se produire pour les points de terminaison qui nécessitent des paramètres inhabituels dans leur route - i.e. la liste de disponibilité d'un membre affichée par date : `/members/{id}/availability_lists/{date}`.
-  version: 1.14.9
+  version: 1.14.10
 servers:
 - url: https://api.agendrix.com/v1
 security:
@@ -1215,7 +1215,10 @@ paths:
   "/members/{id}/member_rates":
     get:
       summary: Obtenir les taux des membres paginés.
-      description: Retourne les taux des membres paginés.
+      description: Retourne les taux des membres paginés. Opération non autorisée
+        (401) lorsque votre utilisateur Agendrix ne détient pas les droits pour voir
+        l'historique des taux de ce membre. Sur votre propre dossier, les taux qui
+        commencent après aujourd'hui ne sont pas retournés, sauf si vous êtes administrateur.
       tags:
       - Members
       operationId: index_member_member_rates
@@ -3909,7 +3912,8 @@ components:
           format: float
         description:
           type: string
-          description: Une description pour ce taux.
+          description: Une description pour ce taux. Absente de vos propres taux,
+            sauf si vous êtes administrateur.
         created_at:
           type: string
           description: Quand le taux du membre a été créé.

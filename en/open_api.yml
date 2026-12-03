@@ -164,7 +164,7 @@ info:
 
     ## Path Param Error - Code 400
     It can only happen for endpoints that require uncommon parameters in their path - i.e. the availability list of a member shown by date: `/members/{id}/availability_lists/{date}`.
-  version: 1.14.9
+  version: 1.14.10
 servers:
 - url: https://api.agendrix.com/v1
 security:
@@ -1203,7 +1203,10 @@ paths:
   "/members/{id}/member_rates":
     get:
       summary: Get paginated member rates.
-      description: Return paginated member rates.
+      description: Return paginated member rates. Unauthorized operation (401) when
+        your Agendrix user does not have the rights to see this member's rate history.
+        On your own record, rates starting after today are not returned unless you
+        are an administrator.
       tags:
       - Members
       operationId: index_member_member_rates
@@ -3875,7 +3878,8 @@ components:
           format: float
         description:
           type: string
-          description: A description for this rate.
+          description: A description for this rate. Not returned on your own rates
+            unless you are an administrator.
         created_at:
           type: string
           description: When the member rate was created.
