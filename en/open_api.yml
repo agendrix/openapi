@@ -164,7 +164,7 @@ info:
 
     ## Path Param Error - Code 400
     It can only happen for endpoints that require uncommon parameters in their path - i.e. the availability list of a member shown by date: `/members/{id}/availability_lists/{date}`.
-  version: 1.14.14
+  version: 1.14.15
 servers:
 - url: https://api.agendrix.com/v1
 security:
@@ -1316,7 +1316,9 @@ paths:
     get:
       summary: Get human resource private data.
       description: Return the member's human resource private data. Requires the requester
-        to have access to sensitive data or to be that member themselves.
+        to be that member themselves, or to have access to sensitive data, manage
+        one of the member's sites and hold a higher role than the member. Unauthorized
+        operation (401) otherwise.
       tags:
       - Members
       operationId: show_member_hr_private_data
@@ -1331,8 +1333,10 @@ paths:
       summary: Update human resource private data.
       description: Update the member's human resource private data. The body's 'private_data'
         object is keyed by human resource field id; invalid field ids are ignored.
-        Requires permission to update the member and access to sensitive data, unless
-        the requester is that member themselves.
+        Requires permission to update the member. A requester other than that member
+        themselves must also have access to sensitive data, manage one of the member's
+        sites and hold a higher role than the member. Unauthorized operation (401)
+        otherwise.
       tags:
       - Members
       operationId: update_member_hr_private_data

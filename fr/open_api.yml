@@ -162,7 +162,7 @@ info:
 
     ## Erreur de paramètre de route - Code 400
     Ceci peut uniquement se produire pour les points de terminaison qui nécessitent des paramètres inhabituels dans leur route - i.e. la liste de disponibilité d'un membre affichée par date : `/members/{id}/availability_lists/{date}`.
-  version: 1.14.14
+  version: 1.14.15
 servers:
 - url: https://api.agendrix.com/v1
 security:
@@ -1329,8 +1329,9 @@ paths:
     get:
       summary: Obtenir les données privées de ressources humaines.
       description: Retourne les données privées de ressources humaines du membre.
-        Nécessite que le demandeur ait accès aux données sensibles ou soit le membre
-        concerné.
+        Nécessite que le demandeur soit le membre concerné, ou qu'il ait accès aux
+        données sensibles, gère l'un des sites du membre et détienne un rôle supérieur
+        à celui du membre. Sinon, opération non autorisée (401).
       tags:
       - Members
       operationId: show_member_hr_private_data
@@ -1346,8 +1347,10 @@ paths:
       description: Met à jour les données privées de ressources humaines du membre.
         L'objet 'private_data' du body utilise les ids de champs de ressources humaines
         comme clés; les ids de champs invalides sont ignorés. Nécessite la permission
-        de mettre à jour le membre, ainsi que l'accès aux données sensibles à moins
-        que le demandeur soit le membre concerné.
+        de mettre à jour le membre. Un demandeur autre que le membre concerné doit
+        aussi avoir accès aux données sensibles, gérer l'un des sites du membre et
+        détenir un rôle supérieur à celui du membre. Sinon, opération non autorisée
+        (401).
       tags:
       - Members
       operationId: update_member_hr_private_data
