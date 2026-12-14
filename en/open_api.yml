@@ -164,7 +164,7 @@ info:
 
     ## Path Param Error - Code 400
     It can only happen for endpoints that require uncommon parameters in their path - i.e. the availability list of a member shown by date: `/members/{id}/availability_lists/{date}`.
-  version: 1.14.18
+  version: 1.14.19
 servers:
 - url: https://api.agendrix.com/v1
 security:
@@ -616,7 +616,12 @@ paths:
   "/comments":
     get:
       summary: Get paginated comments.
-      description: Return paginated comments.
+      description: Return paginated comments. Unless you are an administrator, search[commentable_type]
+        and search[commentable_id] are both required. Invalid query param (400) when
+        one of them is missing. Unauthorized operation (401) when your Agendrix user
+        does not have the rights to see the commented record. Private comments on
+        a resource are only returned when your Agendrix user has the rights to see
+        them.
       tags:
       - Comments
       operationId: index_comment
@@ -627,11 +632,13 @@ paths:
       - name: search[commentable_id]
         in: query
         description: The commentable_id used for the search applied on the query.
+          Required unless you are an administrator.
         schema:
           type: string
       - name: search[commentable_type]
         in: query
         description: The commentable_type used for the search applied on the query.
+          Required unless you are an administrator.
         schema:
           type: string
       responses:
@@ -655,7 +662,9 @@ paths:
   "/comments/{id}":
     get:
       summary: Get one comment.
-      description: Return the comment's id holder.
+      description: Return the comment's id holder. Unauthorized operation (401) when
+        your Agendrix user does not have the rights to see this comment or its commented
+        record.
       tags:
       - Comments
       operationId: show_comment
