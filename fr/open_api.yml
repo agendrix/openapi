@@ -162,7 +162,7 @@ info:
 
     ## Erreur de paramètre de route - Code 400
     Ceci peut uniquement se produire pour les points de terminaison qui nécessitent des paramètres inhabituels dans leur route - i.e. la liste de disponibilité d'un membre affichée par date : `/members/{id}/availability_lists/{date}`.
-  version: 1.14.24
+  version: 1.14.25
 servers:
 - url: https://api.agendrix.com/v1
 security:
@@ -2073,7 +2073,10 @@ paths:
   "/shifts":
     get:
       summary: Obtenir des quarts de travail.
-      description: Retourne les quarts de travail paginés.
+      description: Retourne les quarts de travail paginés. Les administrateurs obtiennent
+        tous les quarts de l'organisation. Les autres utilisateurs obtiennent leurs
+        propres quarts et ceux qu'ils gèrent, selon leur rôle, leurs succursales et
+        leurs positions.
       tags:
       - Shifts
       operationId: index_shift
@@ -2175,7 +2178,8 @@ paths:
   "/shifts/{id}":
     get:
       summary: Obtenir un quart de travail.
-      description: Retourne un quart de travail selon l'identificateur unique.
+      description: Retourne un quart de travail selon l'identificateur unique. Un
+        quart auquel l'utilisateur n'a pas accès retourne une erreur 404.
       tags:
       - Shifts
       operationId: show_shift

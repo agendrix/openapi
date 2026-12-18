@@ -164,7 +164,7 @@ info:
 
     ## Path Param Error - Code 400
     It can only happen for endpoints that require uncommon parameters in their path - i.e. the availability list of a member shown by date: `/members/{id}/availability_lists/{date}`.
-  version: 1.14.24
+  version: 1.14.25
 servers:
 - url: https://api.agendrix.com/v1
 security:
@@ -2055,7 +2055,9 @@ paths:
   "/shifts":
     get:
       summary: Get paginated shifts.
-      description: Return paginated shifts.
+      description: Return paginated shifts. Administrators get every shift in the
+        organization. Other users get their own shifts and the shifts they manage,
+        based on their role, sites and positions.
       tags:
       - Shifts
       operationId: index_shift
@@ -2155,7 +2157,8 @@ paths:
   "/shifts/{id}":
     get:
       summary: Get one shift.
-      description: Return the shift's id holder.
+      description: Return the shift's id holder. A shift the user doesn't have access
+        to returns a 404 error.
       tags:
       - Shifts
       operationId: show_shift
